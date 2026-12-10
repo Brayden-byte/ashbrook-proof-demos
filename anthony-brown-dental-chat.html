@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthony Brown Dental - Smile Desk Assistant (Demo)</title>
+<style>
+  :root{--blue:#2456a6;--sky:#eaf1fb;--warm:#f6f9fe;--pink:#e87c9c;--ink:#22303f;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Trebuchet MS',Verdana,Arial,sans-serif;}
+  body{background:var(--warm);color:var(--ink);}
+  .hero{background:linear-gradient(150deg,#173a75,var(--blue));color:#fff;padding:28px 16px 24px;text-align:center;}
+  .hero h1{font-size:1.4rem;}
+  .hero p{font-size:.85rem;margin-top:6px;color:#cfe0f7;line-height:1.55;}
+  .pill{display:inline-block;background:var(--pink);color:#fff;font-size:.68rem;letter-spacing:.1em;border-radius:12px;padding:3px 12px;margin-bottom:10px;text-transform:uppercase;}
+  .facts{max-width:860px;margin:-14px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;padding-bottom:26px;}
+  .fact{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(30,60,110,.08);}
+  .fact h3{color:var(--blue);font-size:.88rem;margin-bottom:4px;}
+  .fact p{font-size:.78rem;color:#54647a;line-height:1.5;}
+  .hint{text-align:center;font-size:.78rem;color:#6d7f96;padding:0 12px 84px;}
+  .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--blue);border:3px solid #fff;color:#fff;font-size:1.55rem;cursor:pointer;box-shadow:0 5px 16px rgba(23,58,117,.45);z-index:70;}
+  .panel{position:fixed;right:10px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:390px;margin:0 auto;height:min(620px,82vh);background:#fff;border-radius:18px;display:none;flex-direction:column;box-shadow:0 12px 44px rgba(15,40,80,.35);overflow:hidden;z-index:80;}
+  .panel.up{display:flex;}
+  .phead{background:var(--blue);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;}
+  .phead b{font-size:.94rem;}
+  .phead small{display:block;font-size:.68rem;color:#c9dcfa;}
+  .plog{flex:1;overflow-y:auto;background:var(--sky);padding:12px;}
+  .m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:.85rem;line-height:1.45;margin-bottom:8px;white-space:pre-line;}
+  .a{background:#fff;color:var(--ink);border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .u{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px;}
+  .tag{font-size:.72rem;color:#7f93ab;font-style:italic;margin:2px 6px 8px;}
+  .opts{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px 8px;}
+  .opt{background:#fff;border:1.5px solid var(--blue);color:var(--blue);border-radius:16px;font-size:.74rem;padding:6px 12px;cursor:pointer;}
+  .pin{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #e3ebf6;}
+  .pin input{flex:1;border:1px solid #c9d6ea;border-radius:20px;padding:9px 14px;font-size:.85rem;}
+  .pin button{background:var(--pink);border:none;color:#fff;border-radius:20px;padding:0 18px;font-size:.85rem;cursor:pointer;}
+  .clock{display:inline-block;font-weight:bold;}
+  footer{text-align:center;font-size:.72rem;color:#8195ab;padding:14px 12px 24px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span class="pill">Demo: Smile Desk AI</span>
+  <h1>Anthony Brown Dental</h1>
+  <p>Caring for Dandenong smiles since 2000 - 69 Cleeland St, Dandenong VIC 3175<br>Fully ADA-accredited &middot; Preferred provider for major health funds</p>
+</div>
+
+<div class="facts">
+  <div class="fact"><h3>Open late four days</h3><p>Mon, Tue, Thu 8:00am-5:30pm, Fri 8:00am-5:00pm, Sat 8:00am-12:00pm. Closed Wednesdays and Sundays.</p></div>
+  <div class="fact"><h3>Kids bulk billed</h3><p>Eligible children are bulk billed under the Medicare Child Dental Benefit Schedule (CDBS).</p></div>
+  <div class="fact"><h3>Health funds welcome</h3><p>Most funds accepted, with preferred-provider rates that keep gaps low.</p></div>
+  <div class="fact"><h3>Meet the demo assistant</h3><p>The chat bubble is a working trial answering real patient questions - hours, location, kids' dental, emergencies and bookings.</p></div>
+</div>
+
+<p class="hint">Try asking: <i>"are you open Wednesdays?"</i>, <i>"my tooth is killing me"</i>, <i>"do you bulk bill kids?"</i> or tap "Book a check-up".</p>
+
+<button class="fab" onclick="tog()">&#9788;</button>
+
+<div class="panel" id="pn">
+  <div class="phead">
+    <div><b>Smile Desk - Anthony Brown Dental</b><small>Demo assistant &middot; answers instantly, any hour</small></div>
+    <button style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer" onclick="tog()">X</button>
+  </div>
+  <div class="plog" id="lg"></div>
+  <div class="opts" id="op"></div>
+  <div class="pin">
+    <input id="in" placeholder="Type a question..." onkeydown="if(event.key==='Enter'){go()}">
+    <button onclick="go()">Send</button>
+  </div>
+</div>
+
+<footer>
+  Demo by Brayden - INAI Group<br>
+  Proof-of-concept for Anthony Brown Dental - not their official site.<br>
+  Answers built from anthonybrowndental.com.au public info. Reception: 03 9792 4250.
+</footer>
+
+<script>
+var KB=[
+ {k:["wednesday","wed","closed","open today","open now","hours","opening","time do","saturday","sat","sunday","late"],
+  r:function(){var d=new Date().getDay();var map={0:"today is Sunday - closed",1:"today is Monday",2:"Tuesday",3:"Wednesday",4:"Thursday",5:"Friday",6:"Saturday"};
+   return "Trading hours:\n- Mon, Tue, Thu: 8:00am-5:30pm\n- Fri: 8:00am-5:00pm\n- Sat: 8:00am-12:00pm\n- Wed and Sun: closed\n("+map[d]+" - in the live version I check the roster in real time)";}},
+ {k:["where","address","location","parking","cleeland","direction"],r:"We are at 69 Cleeland St, Dandenong VIC 3175 - handy to Dandenong Station and the Plaza car parks. Patients come from Noble Park, Springvale, Endeavour Hills and beyond."},
+ {k:["kid","child","children","cdbs","bulk bill","medicare","teen"],r:"Yes - eligible children are bulk billed under the Medicare Child Dental Benefits Schedule (up to $1,000 over two calendar years). Bring the Medicare card and we handle the claim on the spot."},
+ {k:["fund","insurance","hicaps","private health","gap","provider"],r:"We accept most health funds and are a preferred provider practice, so member gaps stay low. Swipe your card at the desk and the claim is processed for you."},
+ {k:["emergency","urgent","pain","hurts","killing","aching","broke","chipped","toothache","swollen face"],r:"Sorry you are in pain! Anthony Brown Dental keeps emergency slots daily (Mon, Tue, Thu 8-5:30, Fri 8-5, Sat 8-12). Pain relief basics while you wait: rinse with warm salt water, cold compress outside the cheek, and a pharmacy analgesic. In the live version I would put you straight through to reception on 03 9792 4250 to grab today's slot."},
+ {k:["cosmetic","whiten","veneer","smile"],r:"Cosmetic dentistry is one of our strengths - whitening and veneers planned around your budget and photo previewed before any work. Ask reception for a cosmetic consult: 03 9792 4250."},
+ {k:["clean","scale","check-up","checkup","check up","hygiene","filling"],r:"A check-up and clean is the best habit-friendly start: examination, scale, fluoride and a clear plan for anything found. Most private funds cover a large share. Want me to pencil one in? Just say 'book a check-up'."},
+ {k:["nervous","scared","anxious","anxiety","fear"],r:"You are not alone - the team is famously gentle with nervous patients and kids. Tell reception when booking and they will allow extra time, go step by step, and pause whenever you raise a hand."},
+ {k:["price","cost","how much","expensive","fee"],r:"Costs vary by treatment, but you will always get a written quote before anything begins, and eligible kids under CDBS pay nothing out of pocket. Exact figures for your case: 03 9792 4250."},
+ {k:["who","dr","doctor","anthony","team","about"],r:"Anthony Brown Dental has cared for Dandenong families since 2000 - Anthony brings over 35 years of experience and the practice is fully accredited against ADA and NSQHS standards."},
+ {k:["new patient","first time","haven"],r:"Welcome! First visits are simple: bring your Medicare and health-fund cards, allow about 40 minutes for exam, x-rays if needed and a treatment plan. In the live version I would text you a link with everything pre-filled."},
+ {k:["book","appointment","available","reserve","next"],r:"BOOKFLOW"},
+ {k:["thanks","thank you","ta"],r:"Anytime! Look after those teeth - and remember reception is 03 9792 4250 if you need anything urgent."}
+];
+var FALLBACK="Great question - I want to be precise. Reception knows it cold: 03 9792 4250 (Mon/Tue/Thu 8-5:30, Fri 8-5, Sat 8-12). Or tap one of the topics below.";
+var phase=0,bd={name:"",day:""};
+function tog(){var p=document.getElementById('pn');p.classList.toggle('up');if(p.classList.contains('up')&&!document.getElementById('lg').children.length)boot();}
+function opts(a){document.getElementById('op').innerHTML=a.map(function(o){return '<button class="opt" onclick="tap(\''+o.replace(/'/g,"\\'")+'\')">'+o+'</button>';}).join('');}
+function say(t,cls){var d=document.createElement('div');d.className='m '+cls;d.textContent=t;document.getElementById('lg').appendChild(d);document.getElementById('lg').scrollTop=1e9;}
+function boot(){say("Hello! I am the Anthony Brown Dental demo assistant - I answer practice questions instantly, even at 9pm. Ask me about hours, kids' CDBS, health funds, emergencies or booking.","a");
+ opts(["Are you open Wednesdays?","Book a check-up","Do you bulk bill kids?","Toothache help"]);}
+function tap(t){document.getElementById('in').value=t;go();}
+function go(){
+  var q=document.getElementById('in').value.trim();if(!q)return;say(q,'u');document.getElementById('in').value='';
+  if(phase===1){bd.name=q;phase=2;say("Lovely, "+bd.name+". Which day or part of the week suits - weekday, Friday, or Saturday morning?",'a');return;}
+  if(phase===2){bd.day=q;phase=0;say("Captured. In the live version, reception gets: name "+bd.name+", preference "+bd.day+", then calls or texts to lock the exact time. In this demo they would call 03 9792 4250 back to you with two slots to pick from.",'a');
+   opts(["Book a check-up","Kids' dental","Emergency slot"]);return;}
+  var ql=q.toLowerCase(),hit=null;
+  for(var i=0;i<KB.length;i++){var ks=KB[i].k;if(ks.some(function(w){return ql.indexOf(w)>=0;})){hit=KB[i].r;break;}}
+  var rep=(typeof hit==='function')?hit():hit;
+  setTimeout(function(){
+    if(rep==="BOOKFLOW"){phase=1;say("Easy - three quick things. First, what name should we put the booking under?",'a');opts([]);}
+    else{sya(rep);opts(hit?["Book a check-up","Opening hours","Kids' dental","Talk to reception"]:["Are you open Wednesdays?","Book a check-up","Toothache help","Do you bulk bill kids?"]);}
+  },600);
+}
+function sya(t){say(t,'a');}
+</script>
+</body>
+</html>

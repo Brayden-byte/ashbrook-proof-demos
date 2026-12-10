@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caffe Greco Oakleigh - Pick-Up Ordering Concept</title>
+<style>
+  :root{--blue:#1d3f6e;--sea:#2e6fa3;--sand:#f6f1e6;--sun:#c9962c;--ink:#20242b;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Palatino Linotype',Palatino,Georgia,serif;}
+  body{background:var(--sand);color:var(--ink);}
+  header{background:var(--blue);color:#fff;text-align:center;padding:20px 12px 16px;}
+  header h1{font-size:1.7rem;letter-spacing:.14em;}
+  header .sub{font-size:.8rem;color:#bcd3e8;margin-top:5px;letter-spacing:.06em;}
+  .strip{background:var(--sun);color:#fff;text-align:center;font-size:.78rem;padding:7px 10px;letter-spacing:.05em;}
+  main{max-width:720px;margin:0 auto;padding:14px 12px 130px;}
+  .note{background:#fff;border:1px solid #e2d8c2;border-radius:10px;padding:10px 12px;font-size:.82rem;color:#5d5647;margin-bottom:14px;line-height:1.5;}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;}
+  .tab{flex:0 0 auto;padding:8px 16px;border:1px solid var(--blue);border-radius:3px;background:#fff;color:var(--blue);font-size:.85rem;letter-spacing:.08em;cursor:pointer;text-transform:uppercase;}
+  .tab.on{background:var(--blue);color:#fff;}
+  .sectionh{font-size:1rem;margin:16px 0 8px;color:var(--blue);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--sun);padding-bottom:5px;}
+  .item{background:#fff;border:1px solid #e7dfcb;border-radius:6px;padding:11px 13px;margin-bottom:8px;}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .nm{font-weight:bold;font-size:.95rem;}
+  .price{color:var(--sun);font-weight:bold;white-space:nowrap;}
+  .ds{font-size:.8rem;color:#6b6252;margin-top:3px;line-height:1.4;}
+  .add{background:var(--sea);color:#fff;border:none;border-radius:3px;padding:7px 14px;font-size:.8rem;cursor:pointer;letter-spacing:.05em;}
+  .badge{display:inline-block;background:#eef3f8;color:var(--sea);font-size:.68rem;border-radius:3px;padding:2px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.04em;}
+  .cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--blue);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;box-shadow:0 -3px 12px rgba(0,0,0,.3);z-index:40;}
+  .checkoutbtn{background:var(--sun);color:#fff;border:none;padding:11px 22px;border-radius:3px;font-weight:bold;letter-spacing:.08em;cursor:pointer;text-transform:uppercase;font-size:.85rem;}
+  .overlay{position:fixed;inset:0;background:rgba(15,25,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:60;}
+  .overlay.show{display:flex;}
+  .sheet{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:12px 12px 0 0;padding:18px 16px calc(26px + env(safe-area-inset-bottom));}
+  .sheet h3{color:var(--blue);letter-spacing:.06em;margin-bottom:10px;}
+  .line{display:flex;justify-content:space-between;font-size:.9rem;padding:6px 0;border-bottom:1px dotted #ccc4ae;}
+  .fld{width:100%;padding:10px;margin:6px 0 10px;border:1px solid #cdc4ad;border-radius:4px;font-size:.95rem;font-family:inherit;}
+  .lbl{font-size:.78rem;color:#7c7361;letter-spacing:.06em;text-transform:uppercase;}
+  .paybtn{width:100%;background:var(--blue);color:#fff;border:none;padding:13px;border-radius:6px;font-size:.95rem;letter-spacing:.1em;cursor:pointer;margin-top:10px;text-transform:uppercase;}
+  .tiny{font-size:.72rem;color:#8a8069;text-align:center;margin-top:9px;line-height:1.5;}
+  .done{display:none;text-align:center;padding:16px 4px;}
+  .done .tick{font-size:2rem;color:#2e6b3f;}
+  .x{float:right;background:none;border:none;font-size:1.15rem;color:#999;cursor:pointer;}
+  footer{text-align:center;font-size:.72rem;color:#93886f;padding:20px 12px 30px;line-height:1.6;}
+</style>
+</head>
+<body>
+<header>
+  <h1>CAFFE GRECO</h1>
+  <div class="sub">Oakleigh &middot; Greek &amp; Mediterranean since 1994 &middot; 27-29 Eaton Mall &middot; (03) 8546 6912</div>
+</header>
+<div class="strip">Pick-up order concept demo - the Greco menu, orderable in three taps.</div>
+
+<main>
+  <div class="note"><b>How this would work:</b> order and pay here, then collect from Eaton Mall - or have it kept in an insulated hot bag for your table during Glendi nights. Everything below is from the real Caffe Greco menu.</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="menuArea"></div>
+</main>
+
+<div class="cartbar">
+  <div id="cartSum" style="font-size:.9rem;">Your tray: <b>0</b> items &middot; <b>$0.00</b></div>
+  <button class="checkoutbtn" onclick="openCart()">Checkout</button>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="sheet">
+    <button class="x" onclick="closeCart()">X</button>
+    <h3>Pick-Up Order - Caffe Greco</h3>
+    <div id="lines"></div>
+    <div id="tot"></div>
+    <div class="lbl">Your name</div><input class="fld" id="fName" placeholder="e.g. Maria P.">
+    <div class="lbl">Mobile</div><input class="fld" id="fTel" inputmode="tel" placeholder="04xx xxx xxx">
+    <div class="lbl">Collect time</div>
+    <select class="fld" id="fTime">
+      <option value="">Choose a time...</option>
+      <option>In about 20 minutes</option><option>In about 45 minutes</option>
+      <option>Lunchtime (11am-2pm)</option><option>Dinner tonight</option>
+      <option>This weekend (Glendi night)</option>
+    </select>
+    <div class="lbl">Anything special?</div><input class="fld" id="fNote" placeholder="Extra lemon, cut souvlaki in half...">
+    <button class="paybtn" onclick="send()">Send Pick-Up Order (Demo)</button>
+    <p class="tiny">Demo only - no payment is taken. Caffe Greco currently takes orders at the door or on (03) 8546 6912.</p>
+    <div class="done" id="ok">
+      <div class="tick">&#10003;</div>
+      <h3 style="color:#2e6b3f">Efharisto!</h3>
+      <p style="font-size:.9rem" id="okMsg"></p>
+      <p class="tiny">Live build would confirm by SMS and beep the kitchen tablet.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Demo by Brayden - INAI Group<br>
+  Concept demo, not the official Caffe Greco website.<br>
+  Menu items and prices drawn from caffegrecooakleigh.com - opening hours Wed-Thu 11-9:30, Fri 11-10:30, Sat 8:30-10:30, Sun 8:30-9:30. Closed Mon-Tue.
+</footer>
+
+<script>
+var CATS=["Mezze & Starters","Greco Mains","Events & Set Menus"];
+var MENU={
+ "Mezze & Starters":[
+  {n:"Bougiourdi",p:20,d:"Baked feta with fresh tomato, peppers and chilli, charred bread."},
+  {n:"Calamari",p:24,d:"Crispy calamari, lemon and ouzo aioli."},
+  {n:"Dips Trio Board",p:14,d:"Tarama, melitzanosalata or tirokafteri with Thessaloniki koulouri."},
+  {n:"Dolmadakia",p:22,d:"Silver beet filled with aromatic rice, avgolemono sauce."},
+  {n:"Elies",p:16,d:"House-marinated olives with charred bread."},
+  {n:"Feta Saganaki",p:19,d:"Golden pan-seared feta."},
+  {n:"Keftedakia me Saltsa",p:24,d:"Traditional Greek meatballs in sauce, house-baked bread."},
+  {n:"Octopus sti Skara",p:28,d:"Char-grilled octopus."},
+  {n:"Sardines sti Skara",p:24,d:"Grilled sardines, capers, pickled onion, ladolemono."},
+  {n:"Psomi sta Karvouna",p:9,d:"Bread off the coals."}
+ ],
+ "Greco Mains":[
+  {n:"Avgolemono Chicken",p:36,d:"Grilled chicken, herb risotto, avgolemono sauce."},
+  {n:"Gemista",p:28,d:"Slow-baked stuffed vegetables."},
+  {n:"Greco's Fish and Chips",p:39,d:"Market fish, hand-cut chips, aioli."},
+  {n:"Chargrilled Meat Platter for 2",p:120,d:"The full Glendi platter - lamb, chicken, biftekia, loukaniko."}
+ ],
+ "Events & Set Menus":[
+  {n:"Summer Signature Lunch",p:25,d:"A main plus a soft drink or house wine. Wed-Fri 11am-4pm."},
+  {n:"Brizola Steak Night",p:38,d:"280g porterhouse, lemonata potatoes, Greek salad, glass of wine. Wednesdays from 4pm."},
+  {n:"Pasta & Wine Thursday",p:30,d:"Selected pasta with a complimentary glass of wine. Thursdays from 4pm."},
+  {n:"Kontosouvli Sunday",p:45,d:"Spit-roasted lamb, lemonata potatoes, Greek salad, glass of wine. Sundays."},
+  {n:"New Year's Eve 4-Course Set Menu",p:160,d:"Bubbles and oysters on arrival, 6-piece Greek band and DJ. From 8pm. Kids $60."}
+ ]
+};
+var cart={},active=CATS[0];
+function money(v){return "$"+v.toFixed(2);}
+function idx(cat,i){return cat+"::"+i;}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=CATS.map(function(c){
+    return '<button class="tab'+(c===active?' on':'')+'" onclick="pickCat(\''+c+'\')">'+c+'</button>';}).join('');
+}
+function pickCat(c){active=c;renderTabs();renderMenu();}
+function renderMenu(){
+  var h='<div class="sectionh">'+active+'</div>';
+  MENU[active].forEach(function(it,i){
+    h+='<div class="item"><div class="row"><div class="nm">'+it.n+' <span class="price">'+money(it.p)+'</span></div>'+
+       '<button class="add" onclick="add(\''+idx(active,i)+'\')">Add</button></div>'+
+       '<div class="ds">'+it.d+'</div></div>';
+  });
+  document.getElementById('menuArea').innerHTML=h;
+}
+function add(k){cart[k]=(cart[k]||0)+1;refresh();}
+function parts(k){var a=k.split('::');return{name:MENU[a[0]][parseInt(a[1],10)].n,p:MENU[a[0]][parseInt(a[1],10)].p,q:cart[k]};}
+function refresh(){
+  var c=0,s=0;for(var k in cart){var it=parts(k);c+=it.q;s+=it.q*it.p;}
+  document.getElementById('cartSum').innerHTML='Your tray: <b>'+c+'</b> items &middot; <b>'+money(s)+'</b>';
+}
+function openCart(){document.getElementById('ov').classList.add('show');
+  var keys=Object.keys(cart);
+  document.getElementById('lines').innerHTML=keys.length?keys.map(function(k){var it=parts(k);
+    return '<div class="line"><span>'+it.q+' x '+it.name+'</span><span>'+money(it.q*it.p)+'</span></div>';}).join('')
+    :'<p style="font-size:.85rem;color:#999">Tray empty - add mezze or mains first.</p>';
+  document.getElementById('tot').innerHTML='<div class="line" style="font-weight:bold;border-bottom:none"><span>Total</span><span>'+money(total())+'</span></div>';
+  document.getElementById('ok').style.display='none';
+  ['#fName','#fTel','#fTime','#fNote','.paybtn','.tiny'].forEach(function(sel){});
+  document.querySelectorAll('#fName,#fTel,#fTime,#fNote,.paybtn').forEach(function(e){e.style.display='block';});
+}
+function total(){var s=0;for(var k in cart)s+=parts(k).p*parts(k).q;return s;}
+function closeCart(){document.getElementById('ov').classList.remove('show');}
+function send(){
+  if(!Object.keys(cart).length){alert('Your tray is empty.');return;}
+  if(!document.getElementById('fName').value.trim()){alert('Add your name so we can label the bag.');return;}
+  document.getElementById('fName').style.display='none';document.getElementById('fTel').style.display='none';
+  document.getElementById('fTime').style.display='none';document.getElementById('fNote').style.display='none';
+  document.querySelectorAll('.paybtn,.lbl').forEach(function(e){e.style.display='none';});
+  var ok=document.getElementById('ok');ok.style.display='block';
+  document.getElementById('okMsg').innerHTML=Object.keys(cart).length+' item(s), '+money(total())+
+    ' - collection at 27-29 Eaton Mall, Oakleigh. In the live build an SMS would confirm your time.';
+}
+renderTabs();renderMenu();
+</script>
+</body>
+</html>

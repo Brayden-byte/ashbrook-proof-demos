@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perio Health Specialists - Patient Enquiry Assistant (Demo)</title>
+<style>
+  :root{--teal:#16697a;--deep:#0d4a57;--mint:#e7f3f4;--accent:#e0a458;--ink:#21343a;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Verdana,Arial,sans-serif;}
+  body{background:#f4f9fa;color:var(--ink);}
+  .hero{background:linear-gradient(160deg,var(--deep),var(--teal));color:#fff;padding:26px 16px 22px;text-align:center;}
+  .hero h1{font-size:1.35rem;font-weight:600;letter-spacing:.03em;}
+  .hero p{font-size:.85rem;margin-top:6px;color:#cfe6ea;line-height:1.5;}
+  .badge{display:inline-block;background:var(--accent);color:#fff;font-size:.68rem;letter-spacing:.1em;border-radius:12px;padding:3px 12px;margin-bottom:10px;text-transform:uppercase;}
+  .cards{max-width:860px;margin:-16px auto 0;padding:0 12px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
+  .card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 8px rgba(20,60,70,.08);}
+  .card h3{color:var(--teal);font-size:.9rem;margin-bottom:5px;}
+  .card p{font-size:.78rem;color:#4f666d;line-height:1.5;}
+  .legend{max-width:860px;margin:0 auto;padding:4px 12px 90px;font-size:.78rem;color:#5b7078;text-align:center;}
+  /* chat widget */
+  .bubble{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--teal);color:#fff;border:none;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 14px rgba(13,74,87,.4);z-index:70;}
+  .pane{position:fixed;right:10px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:390px;margin:0 auto;height:min(600px,80vh);background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(10,40,50,.35);display:none;flex-direction:column;z-index:80;overflow:hidden;}
+  .pane.show{display:flex;}
+  .chead{background:var(--teal);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;}
+  .chead b{font-size:.92rem;font-weight:600;}
+  .chead .st{font-size:.7rem;color:#cfe6ea;}
+  .cbody{flex:1;overflow-y:auto;padding:12px;background:var(--mint);}
+  .msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:.85rem;line-height:1.45;margin-bottom:8px;white-space:pre-line;}
+  .bot{background:#fff;color:var(--ink);border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.07);}
+  .user{background:var(--teal);color:#fff;margin-left:auto;border-bottom-right-radius:4px;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 4px;}
+  .chip{background:#fff;border:1px solid var(--teal);color:var(--teal);border-radius:14px;font-size:.74rem;padding:6px 11px;cursor:pointer;}
+  .cfoot{display:flex;gap:8px;padding:10px;background:#fff;}
+  .cfoot input{flex:1;border:1px solid #c6dde1;border-radius:20px;padding:9px 14px;font-size:.85rem;}
+  .cfoot button{background:var(--teal);color:#fff;border:none;border-radius:20px;padding:0 18px;font-size:.85rem;cursor:pointer;}
+  .typing{font-size:.75rem;color:#7a98a0;font-style:italic;padding:2px 6px 8px;display:none;}
+  .mini-in{width:100%;padding:9px;margin:3px 0;border:1px solid #c6dde1;border-radius:8px;font-size:.85rem;}
+  .go{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px;width:100%;font-size:.85rem;cursor:pointer;margin-top:4px;}
+  footer{text-align:center;font-size:.72rem;color:#7d959c;padding:16px 12px 26px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <span class="badge">Demo: AI Patient Assistant</span>
+  <h1>Perio Health Specialists</h1>
+  <p>Gum health &amp; dental implants with Dr Ruchi Agarwal<br>77 Stud Rd, Dandenong &middot; 8 Overton Rd, Frankston &middot; (03) 8488 7555</p>
+</div>
+
+<div class="cards">
+  <div class="card"><h3>No referral needed</h3><p>You can book straight in for a periodontal evaluation - GPs and dentists can also send referrals.</p></div>
+  <div class="card"><h3>Two locations</h3><p>Dandenong (77 Stud Rd) and Frankston (8 Overton Rd), Monday to Friday 9:00am-5:00pm.</p></div>
+  <div class="card"><h3>All major insurers</h3><p>We work with all major insurance companies and give itemised treatment plans up-front.</p></div>
+  <div class="card"><h3>This page shows an AI receptionist</h3><p>The chat icon below is a working demo answering real questions from Perio Health's own service list, hours and locations.</p></div>
+</div>
+
+<p class="legend">Tap the circle to try it - ask it things like "do I need a referral?", "where are you?" or "bleeding gums".</p>
+
+<button class="bubble" onclick="toggle()" aria-label="Open chat">&#9993;</button>
+
+<div class="pane" id="pane">
+  <div class="chead">
+    <div><b>Perio Health Assistant</b><br><span class="st">Demo - usually replies in seconds, 24/7</span></div>
+    <button style="background:none;border:none;color:#fff;font-size:1.1rem;cursor:pointer" onclick="toggle()">X</button>
+  </div>
+  <div class="cbody" id="log"></div>
+  <div class="typing" id="typing">Assistant is typing...</div>
+  <div class="chips" id="chips"></div>
+  <div class="cfoot">
+    <input id="inp" placeholder="Ask about gum treatment, implants, hours..." onkeydown="if(event.key==='Enter'){send()}">
+    <button onclick="send()">Send</button>
+  </div>
+</div>
+
+<footer>
+  Demo by Brayden - INAI Group<br>
+  Concept demo for Perio Health Specialists - not their official website.<br>
+  All answers drawn from periohealthspecialists.com.au public information.
+</footer>
+
+<script>
+var KB=[
+ {k:["referral","refer"],r:"No referral is required - you can book a periodontal evaluation directly. If your GP or dentist prefers, they can also send a referral to Dr Ruchi Agarwal."},
+ {k:["hour","open","when","time","saturday","sunday","weekend"],r:"Consulting hours are Monday to Friday, 9:00am to 5:00pm. Both clinics are closed Saturday and Sunday."},
+ {k:["where","location","address","parking","dandenong","frankston"],r:"Two convenient locations:\n- Dandenong: 77 Stud Rd\n- Frankston: 8 Overton Rd\nBoth suites have nearby parking, and reception can point you to the closest entrance."},
+ {k:["cost","price","fee","expensive","cover","insurance","fund","hicaps","payment"],r:"We work with all major insurance companies. Exact costs depend on your treatment plan - reception prepares an itemised quote before anything starts. Call (03) 8488 7555 for a cost estimate for your specific case."},
+ {k:["bleed","gum disease","swollen","gingivitis","periodontitis","bad breath"],r:"Bleeding or swollen gums and persistent bad breath are classic early signs of gum disease. The good news: it is very treatable when caught early. Dr Agarwal would start with a gentle periodontal evaluation - can I line one up? Tap Book below."},
+ {k:["implant","implants"],r:"Dental implants replace missing teeth with a titanium root plus a natural-looking crown. Healthy gums and bone are the foundation - Dr Agarwal is a specialist in exactly this, including bone grafting and sinus lifts when more support is needed."},
+ {k:["bone graft","sinus"],r:"Bone grafting and sinus lift surgery rebuild jaw bone so an implant has solid support. Both are routine procedures here, planned with imaging first so you know each step and the healing time."},
+ {k:["recession","recede","graft","soft tissue","long tooth"],r:"Receding gums can be corrected with soft-tissue grafting - covering exposed roots, reducing sensitivity and stopping further recession. Early treatment protects the tooth."},
+ {k:["crown lengthening"],r:"Crown lengthening reshapes gum (and sometimes bone) so a tooth can be restored properly, or simply to balance a 'gummy' smile. It is one of our standard procedures."},
+ {k:["loose","moving tooth","wobbly"],r:"A loose adult tooth is always worth an urgent look - it can signal advanced gum disease affecting the bone. Please call (03) 8488 7555 and mention it is urgent; looser teeth can often be stabilised if treated quickly."},
+ {k:["who","doctor","agarwal","periodontist","about"],r:"The clinic is led by Dr Ruchi Agarwal, a specialist periodontist focusing exclusively on gum health, gum regeneration and dental implants, practising patient-first, evidence-based care."},
+ {k:["children","kid","child"],r:"Perio Health Specialists focuses on adult periodontal (gum) care and implants. For a child's general dental check-up, a family dentist is the best first stop - though we are happy to advise if a child has persistent gum swelling."},
+ {k:["cancel","reschedule","change appointment"],r:"No stress - call reception on (03) 8488 7555 during clinic hours (Mon-Fri 9-5) and we will move your appointment. A courtesy reminder goes out beforehand in the live version of this assistant."},
+ {k:["book","appointment","schedule","consultation","see someone"],r:"BOOKFLOW"},
+ {k:["thanks","thank","great","awesome"],r:"Happy to help! Anything else about gum health or implants, just ask - or ring the clinic on (03) 8488 7555."},
+ {k:["human","real person","reception","phone","call"],r:"Reception is on (03) 8488 7555, Monday to Friday 9:00am-5:00pm. Outside those hours this assistant still keeps your enquiry safe in the live version."}
+];
+var FALLBACK="I want to get that exactly right for you. Fastest way is reception on (03) 8488 7555 (Mon-Fri 9-5). Meanwhile I can help with gum disease signs, implants, locations or booking - or tap a suggestion below.";
+var phase=0,bk={loc:"",pref:""};
+function el(id){return document.getElementById(id);}
+function toggle(){var p=el('pane');p.classList.toggle('show');if(p.classList.contains('show')&&!el('log').children.length)boot();}
+function boot(){
+  bot("Hi! I am the Perio Health Specialists demo assistant. I answer questions about gum treatment, dental implants, locations and hours - instantly. What can I help with?");
+  chips(["Do I need a referral?","Where are you located?","Signs of gum disease","About dental implants","Book an appointment"]);
+}
+function chips(arr){el('chips').innerHTML=arr.map(function(c){return '<button class="chip" onclick="quick(this.textContent)">'+c+'</button>';}).join('');}
+function quick(t){el('inp').value=t;send();}
+function bot(m){var d=document.createElement('div');d.className='msg bot';d.textContent=m;el('log').appendChild(d);el('log').scrollTop=1e9;}
+function usr(m){var d=document.createElement('div');d.className='msg user';d.textContent=m;el('log').appendChild(d);el('log').scrollTop=1e9;}
+function typing(on){el('typing').style.display=on?'block':'none';if(on)setTimeout(function(){el('typing').style.display='none';},650);}
+function send(){
+  var q=el('inp').value.trim();if(!q)return;usr(q);el('inp').value='';
+  if(phase===1){bk.loc=q;phase=2;typing(true);setTimeout(function(){bot("Noted - "+bk.loc+". And which suits you better, a morning or afternoon appointment?");chips([]);},700);return;}
+  if(phase===2){bk.pref=q;phase=0;typing(true);setTimeout(function(){finishBooking();},700);return;}
+  var ql=q.toLowerCase(),hit=null;
+  for(var i=0;i<KB.length;i++){if(KB[i].k.some(function(w){return ql.indexOf(w)>=0;})){hit=KB[i].r;break;}}
+  typing(true);
+  setTimeout(function(){
+    if(hit==="BOOKFLOW"){phase=1;chips(["Dandenong","Frankston"]);bot("Wonderful - let's find you a spot.");bot2("Which clinic is easier for you?");}
+    else{bot(hit||FALLBACK);chips(["Book an appointment","Opening hours","Insurance and costs","Talk to a human"]);}},750);
+}
+function bot2(m){setTimeout(function(){var d=document.createElement('div');d.className='msg bot';d.textContent=m;el('log').appendChild(d);el('log').scrollTop=1e9;},350);}
+function finishBooking(){
+  bot("Perfect. Enquiry captured:\n- Clinic: "+bk.loc+"\n- Preference: "+bk.pref+"\nIn the live version, reception sees this instantly and calls you back to lock the time. In this demo, they would reach you on (03) 8488 7555.");
+  chips(["Book an appointment","Opening hours","Signs of gum disease"]);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dave's Plumbing and Gasfitting - Job Booker (Demo)</title>
+<style>
+  :root{--nav:#1f2a44;--orange:#e07b24;--cream:#faf7f2;--ink:#2b2b2b;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',Courier,monospace;}
+  body{background:var(--cream);color:var(--ink);}
+  .band{background:var(--nav);color:#fff;padding:22px 14px 18px;text-align:center;}
+  .band h1{font-size:1.3rem;letter-spacing:.04em;}
+  .band p{font-size:.8rem;color:#c6cede;margin-top:6px;line-height:1.5;}
+  .tag{display:inline-block;background:var(--orange);color:#fff;font-size:.68rem;padding:3px 12px;border-radius:4px;margin-bottom:9px;letter-spacing:.08em;text-transform:uppercase;}
+  .wrap{max-width:680px;margin:16px auto 40px;padding:0 12px;}
+  .svc{background:#fff;border:1px solid #ded5c4;border-radius:8px;padding:12px 14px;margin-bottom:8px;font-size:.84rem;line-height:1.55;}
+  .svc b{color:var(--nav);}
+  .claim{font-size:.8rem;color:#6a6355;margin:10px 2px;}
+  .board{background:#fff;border:2px solid var(--nav);border-radius:10px;overflow:hidden;}
+  .bh{background:var(--nav);color:#fff;padding:10px 14px;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;}
+  .bh .dot{width:9px;height:9px;border-radius:50%;background:#4fc06a;display:inline-block;margin-right:6px;}
+  .blog{padding:12px;background:#f2ede3;min-height:240px;max-height:52vh;overflow-y:auto;}
+  .jmsg{font-size:.83rem;line-height:1.5;padding:8px 11px;border-radius:8px;margin-bottom:8px;max-width:88%;white-space:pre-line;}
+  .jd{background:#fff;border-left:3px solid var(--nav);}
+  .jc{background:var(--nav);color:#fff;margin-left:auto;border-right:3px solid var(--orange);}
+  .jopt{display:inline-flex;flex-wrap:wrap;gap:6px;padding:8px 12px 10px;background:#f2ede3;}
+  .jbtn{background:#fff;border:1.5px solid var(--nav);border-radius:6px;font-family:inherit;font-size:.76rem;padding:7px 11px;cursor:pointer;color:var(--nav);}
+  .jbtn.hot{border-color:var(--orange);color:var(--orange);}
+  .jin{display:flex;gap:8px;padding:10px;border-top:1px solid #ded5c4;background:#fff;}
+  .jin input{flex:1;border:1px solid #cabfa9;border-radius:6px;padding:9px 11px;font-family:inherit;font-size:.84rem;}
+  .jin button{background:var(--orange);color:#fff;border:none;border-radius:6px;padding:0 16px;font-family:inherit;font-size:.84rem;cursor:pointer;}
+  .ticket{background:#fffdf5;border:1.5px dashed var(--orange);border-radius:8px;padding:12px;font-size:.82rem;line-height:1.6;white-space:pre-line;margin-top:6px;}
+  .foot{max-width:680px;margin:0 auto;padding:0 12px 34px;text-align:center;font-size:.72rem;color:#8d8574;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="band">
+  <span class="tag">Demo: 24/7 job booker</span>
+  <h1>DAVE'S PLUMBING AND GASFITTING</h1>
+  <p>Quality work, fair prices - 30+ years, licensed &amp; insured<br>Eastern Melbourne: Ringwood, Knoxfield, Glen Waverley, Ferntree Gully, Dandenong + surrounds &middot; Call Dave: 0433 279 400</p>
+</div>
+
+<div class="wrap">
+  <p class="claim">Below: Dave's live service list, and next to it the kind of thing customers lose at 9pm when the only option is a daytime contact form - a booker that takes the job and builds the ticket.</p>
+
+  <div class="svc"><b>What Dave fixes:</b> leaking taps and burst pipes &middot; blocked drains, sinks and toilets &middot; hot-water repairs, servicing and installation &middot; gas installation, servicing and repairs &middot; gas lines and heating &middot; gas safety checks and CO testing &middot; kitchen and bathroom renovations.</div>
+
+  <div class="board">
+    <div class="bh"><span><span class="dot"></span>Job Booker - Dave's Plumbing</span><span style="font-size:.7rem">DEMO</span></div>
+    <div class="blog" id="bl"></div>
+    <div class="jopt" id="jo"></div>
+    <div class="jin">
+      <input id="ji" placeholder="Type here..." onkeydown="if(event.key==='Enter'){push()}">
+      <button onclick="push()">Go</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  Demo by Brayden - INAI Group<br>
+  Concept demo for Dave's Plumbing and Gasfitting - not the official site.<br>
+  Services and coverage from davesplumbingandgas.com. Emergencies: 0433 279 400.
+</div>
+
+<script>
+var JOBS=[
+ {k:"Leaking tap or burst pipe",d:"Drips to bursts - valves, mixers, copper, flexi hoses."},
+ {k:"Blocked drain, sink or toilet",d:"Kitchen, shower, sewer - cleared with the right gear."},
+ {k:"Hot water service",d:"Repair, service or full replacement - gas or electric."},
+ {k:"Gas fitting or leak",d:"New lines, heaters, cooktops, compliance and leak tracing."},
+ {k:"Safety check / CO test",d:"Gas safety checks and carbon-monoxide testing."},
+ {k:"Kitchen or bathroom reno",d:"Plumbing rough-in and fit-off for your renovation."},
+ {k:"Something else",d:"Describe it and Dave will call you back."}
+];
+var STEP=0,J={};
+var AREAS=["Bayswater","Ringwood","Kilsyth","Croydon","Mooroolbark","Montrose","Ferntree Gully","Wantirna","Glen Waverley","Mitcham","Dandenong","The Basin","Boronia","Rowville","Knoxfield","Scoresby","Heathmont","Lilydale","Vermont","Donvale"];
+function put(t,c){var d=document.createElement('div');d.className='jmsg '+(c==='me'?'jc':'jd');d.textContent=t;var bl=document.getElementById('bl');bl.appendChild(d);bl.scrollTop=1e9;}
+function opt(list){document.getElementById('jo').innerHTML=list.map(function(o){return '<button class="jbtn'+(o.hot?' hot':'')+'" onclick="pick(\''+String(o.t).replace(/'/g,"\\'")+'\')">'+o.t+'</button>';}).join('');}
+function boot(){
+  put("G'day - Dave's job booker (demo). What does the place need?","d");
+  opt(JOBS.map(function(j){return{t:j.k};}));
+}
+function pick(t){
+  put(t,'me');
+  var j=JOBS.filter(function(x){return x.k===t;})[0];
+  if(STEP===0){J.job=t;STEP=1;put(j?("Good call. "+j.d):"", 'd');put("How urgent is it?","d");
+    opt([{t:"Emergency - today!",hot:1},{t:"This week"},{t:"Just getting a quote"}]);return;}
+  if(STEP===1){J.when=t;STEP=2;put("Locked in. Which suburb - anywhere in the eastern suburbs zone works?","d");
+    opt(AREAS.slice(0,8).concat([{t:"Other eastern suburb"}]).map(function(a){return typeof a==='string'?{t:a}:a;}));return;}
+  if(STEP===2){J.area=t;STEP=3;put("And the best mobile number for Dave to call? Type it below.","d");opt([]);return;}
+  if(STEP===3){if(!/[0-9]{6,}/.test(t.replace(/\s/g,''))){put("That does not look like a phone number - try again (digits, e.g. 04xx xxx xxx).",'d');return;}
+    J.tel=t;STEP=4;put("Last thing - any access notes (dog on site, unit number, gate code)? Or type 'no'.","d");opt([]);return;}
+  if(STEP===4){J.notes=(t.toLowerCase()==='no')?'-':t;STEP=5;ticket();return;}
+  put("Ticket already built - want another one? Reload the page to start a fresh booking.","d");
+}
+function push(){var v=document.getElementById('ji').value.trim();if(!v)return;document.getElementById('ji').value='';pick(v);}
+function ticket(){
+  put("DONE. Here is the work ticket (demo):",'d');
+  var tk=document.createElement('div');tk.className='ticket';
+  tk.textContent=
+   "JOB TICKET - DAVE'S PLUMBING AND GASFITTING\n"+
+   "-------------------------------------------\n"+
+   "Job............. "+J.job+"\n"+
+   "Urgency......... "+J.when+"\n"+
+   "Suburb.......... "+J.area+"\n"+
+   "Callback........ "+J.tel+"\n"+
+   "Access notes.... "+J.notes+"\n"+
+   "-------------------------------------------\n"+
+   "In the live version this lands on Dave's phone by SMS instantly, even at midnight - he rings back from 0433 279 400.";
+  document.getElementById('bl').appendChild(tk);document.getElementById('bl').scrollTop=1e9;
+  put("(Demo only - nothing was sent. Nothing replaces talking to Dave himself: 0433 279 400.)",'d');
+  opt([]);
+}
+boot();
+</script>
+</body>
+</html>

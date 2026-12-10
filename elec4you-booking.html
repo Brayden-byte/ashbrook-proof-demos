@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elec4You - Fixed-Quote Request Builder (Demo)</title>
+<style>
+  :root{--volt:#f5b301;--dark:#15181d;--steel:#232a33;--sky:#dff0ff;--ink:#e8edf2;}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+  body{background:var(--dark);color:var(--ink);}
+  .top{background:linear-gradient(120deg,#0c0f13,var(--steel));padding:24px 14px 20px;text-align:center;border-bottom:3px solid var(--volt);}
+  .top h1{font-size:1.35rem;color:#fff;letter-spacing:.02em;}
+  .top h1 b{color:var(--volt);}
+  .top p{font-size:.8rem;color:#9fb0c2;margin-top:6px;line-height:1.55;}
+  .flag{display:inline-block;background:var(--volt);color:#111;font-size:.67rem;font-weight:bold;padding:3px 12px;border-radius:3px;margin-bottom:9px;letter-spacing:.09em;text-transform:uppercase;}
+  .stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:10px 12px 18px;font-size:.72rem;color:#8fa2b5;}
+  .stats b{display:block;font-size:1.05rem;color:#fff;}
+  .zone{max-width:680px;margin:0 auto 42px;padding:0 12px;}
+  .svclist{background:var(--steel);border:1px solid #333c48;border-radius:10px;padding:14px;}
+  .svclist h3{font-size:.8rem;color:var(--volt);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
+  .svclist p{font-size:.8rem;color:#aebccb;line-height:1.7;}
+  .builder{margin-top:16px;background:#fff;color:#1a2129;border-radius:10px;overflow:hidden;}
+  .bhead{background:var(--steel);color:#fff;padding:11px 14px;font-size:.86rem;display:flex;justify-content:space-between;}
+  .bstep{color:var(--volt);font-weight:bold;}
+  .bprog{height:5px;background:#e4e9ee;display:flex;}
+  .bprog div{flex:1;background:#e4e9ee;transition:background .3s;}
+  .bprog div.done{background:var(--volt);}
+  .bbody{padding:14px;min-height:270px;}
+  .pq{font-size:.9rem;font-weight:bold;margin-bottom:10px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+  .sel{border:1.5px solid #c9d3dd;border-radius:8px;padding:10px;font-size:.78rem;cursor:pointer;background:#fbfdff;line-height:1.4;}
+  .sel:hover{border-color:var(--volt);}
+  .sel.on{border-color:var(--volt);background:#fff7e0;font-weight:bold;}
+  .in{width:100%;padding:10px;border:1.5px solid #c9d3dd;border-radius:8px;font-size:.9rem;margin-top:8px;}
+  .adv{background:var(--volt);border:none;width:100%;padding:12px;border-radius:8px;font-size:.92rem;font-weight:bold;cursor:pointer;margin-top:14px;color:#141414;}
+  .quote{font-size:.8rem;background:#fbfdf0;border:1.5px dashed var(--volt);border-radius:8px;padding:12px;white-space:pre-line;line-height:1.65;}
+  .small{font-size:.7rem;color:#8395a7;margin-top:9px;line-height:1.55;}
+  .btm{text-align:center;font-size:.72rem;color:#7d8b99;padding:0 12px 34px;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="flag">Demo: after-hours quote bot</span>
+  <h1>ELECTRICIANS 4 YOU <b>- QUOTE BUILDER</b></h1>
+  <p>Commercial electrical, air conditioning and underground power across Melbourne<br>10/15 Stud Rd, Bayswater &middot; Mon-Fri 7am-5pm + emergency cover &middot; 1300 012 801</p>
+</div>
+
+<div class="stats">
+  <div><b>25+</b> years on the tools</div>
+  <div><b>Fixed</b> pricing per job</div>
+  <div><b>Lifetime</b> labour warranty</div>
+  <div><b>ESV</b> certificates issued</div>
+</div>
+
+<div class="zone">
+  <div class="svclist">
+    <h3>Covered by this builder</h3>
+    <p>Commercial maintenance &middot; switchboard upgrades &middot; split-system and air-con installs &middot; LED lighting upgrades &middot; EV chargers &middot; exit &amp; emergency lighting &middot; test &amp; tag / RCD testing &middot; CCTV &amp; security &middot; data-centre electricals &middot; underground power &amp; trenching &middot; warehouse &amp; factory works &middot; retail, office &amp; body corporate.</p>
+  </div>
+
+  <div class="builder">
+    <div class="bhead"><span>Instant quote request</span><span class="bstep" id="st">STEP 1/4</span></div>
+    <div class="bprog" id="pr"><div class="done"></div><div></div><div></div><div></div></div>
+    <div class="bbody" id="bd"></div>
+  </div>
+</div>
+
+<p class="btm">
+  Demo by Brayden - INAI Group<br>
+  Concept demo for Electricians 4 YOU - not their official site.<br>
+  Services, pricing model and coverage from elec4you.com.au. Urgent faults: 1300 012 801.
+</p>
+
+<script>
+var S1=[
+ "Commercial / planned maintenance","Switchboard upgrade","Split system or air-con install",
+ "LED lighting upgrade","EV charger install","Exit & emergency lighting",
+ "Test & tag / RCD testing","CCTV or security","Underground power / trenching",
+ "Fault - power out / tripping","Warehouse / factory fit-out","Office or body corporate works"
+];
+var S2=["Office / commercial tenancy","Retail / cafe / hospitality","Warehouse or factory","Body corporate / building","School or childcare","Industrial / processing plant","Home / residential"];
+var WHEN=["Emergency - today (electricians on call)","Within the week","Next couple of weeks","Planning ahead - need pricing for budget"];
+var S3=[],SW="",SITE="",WHENSEL="",SUB="",TYPED="";
+var step=1;
+function gi(id){return document.getElementById(id);}
+function prog(){var bars=gi('pr').children;for(var i=0;i<4;i++)bars[i].className=i<step?'done':'';gi('st').textContent='STEP '+step+'/4';}
+function choices(list,key){
+  gi('bd').innerHTML='<div class="pq">'+key+'</div><div class="grid">'+
+    list.map(function(o){return '<div class="sel" onclick="choose(this,\''+String(o).replace(/'/g,"\\'")+'\')">'+o+'</div>';}).join('')+'</div>';
+}
+function choose(el,val){
+  el.parentNode.querySelectorAll('.sel').forEach(function(s){s.classList.remove('on');});
+  el.classList.add('on');window.__pending=val;
+  var adv=document.createElement('button');adv.className='adv';adv.textContent='Continue';
+  adv.onclick=function(){advance(val);};
+  if(!gi('bd').querySelector('.adv'))gi('bd').appendChild(adv);else{var old=gi('bd').querySelector('.adv');old.textContent='Continue: '+val;}
+}
+function advance(val){
+  if(step===1){SW=val;step=2;prog();choices(S2,'Step 2 - What kind of site is it?');}
+  else if(step===2){SITE=val;step=3;prog();choices(WHEN,'Step 3 - Timeframe?');}
+  else if(step===3){WHENSEL=val;step=4;prog();
+    gi('bd').innerHTML='<div class="pq">Step 4 - Where is the site, and the best contact?</div>'+
+     '<input class="in" id="si" placeholder="Suburb (Melbourne metro + Yarra Valley)"><input class="in" id="ci" inputmode="tel" placeholder="Mobile for the call-back"><textarea class="in" id="ni" rows="2" placeholder="Brief details: number of lights, switchboard age, access..."></textarea>'+
+     '<button class="adv" onclick="finalise()">Build my fixed-quote request</button>';
+    if(window.__pending)return;}
+}
+function finalise(){
+  SUB=gi('si').value.trim();var tel=gi('ci').value.trim();TYPED=gi('ni').value.trim()||'-';
+  if(!SUB){gi('si').focus();gi('si').style.borderColor='#e05252';return;}
+  if(!/[0-9]{6,}/.test(tel.replace(/\s/g,''))){gi('ci').focus();gi('ci').style.borderColor='#e05252';return;}
+  gi('bd').innerHTML=
+   '<div class="quote">FIXED-QUOTE REQUEST - ELECTRICIANS 4 YOU\n'+
+   '==========================================\n'+
+   'Work required .... '+SW+'\n'+
+   'Site type ........ '+SITE+'\n'+
+   'Suburb ........... '+SUB+'\n'+
+   'Urgency .......... '+WHENSEL+'\n'+
+   'Details .......... '+TYPED+'\n'+
+   'Callback ......... '+tel+'\n'+
+   '==========================================\n'+
+   'In the live version: worksite-packed at 4:45pm, logged at 9:20pm by the on-call bot - first thing in the morning it hits the schedulers board with a fixed price attached.\n'+
+   '(Demo only - nothing was transmitted.)</div>'+
+   '<p class="small">Right now quotes wait for a form checked in business hours. This builder turns after-hours browsing into morning-ready jobs. Prefer a person? Call 1300 012 801 (Mon-Fri 7am-5pm).</p>';
+}
+window.onload=function(){prog();choices(S1,'Step 1 - What is needed?');};
+</script>
+</body>
+</html>
