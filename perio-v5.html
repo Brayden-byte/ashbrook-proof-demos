@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perio Health Specialists - Gum Health and Implants (Concept Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#fbf6ef;--teal:#0d5c63;--ink:#132a2c;--coral:#ff6b57;--wash:#f2eadd}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Archivo','Trebuchet MS',sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.3 0 0 0 0 0.3 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+  main,header,footer,section{position:relative;z-index:1}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+  h1,h2,h3{font-family:'Archivo Black','Archivo','Trebuchet MS',sans-serif;line-height:1.05}
+  a{color:var(--teal)}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  /* masthead */
+  .site-head{border-bottom:3px solid var(--teal);background:var(--paper)}
+  .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:44px;height:44px;border:3px solid var(--teal);border-radius:50%;display:grid;place-items:center;font-family:'Archivo Black';font-size:.62rem;letter-spacing:.06em;color:var(--teal);box-shadow:2.5px 2.5px 0 var(--coral);transform:rotate(-6deg);transition:transform .25s ease}
+  .brand:hover .brand-mark{transform:rotate(4deg)}
+  .brand-word{display:flex;flex-direction:column;line-height:1.05}
+  .brand-word b{font-family:'Archivo Black';font-size:1rem}
+  .brand-word span{font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .head-nav{display:flex;align-items:center;gap:clamp(10px,2vw,26px);flex-wrap:wrap}
+  .head-link{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s}
+  .head-link:hover{border-color:var(--coral)}
+  .tel-pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--coral);color:#fff;font-weight:800;font-size:.86rem;padding:9px 16px;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--teal);transition:transform .2s,box-shadow .2s}
+  .tel-pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--teal)}
+  /* hero */
+  .hero{padding:clamp(46px,8vw,92px) 0 clamp(30px,5vw,56px)}
+  .stamp-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .stamp{display:inline-block;border:2.5px solid var(--coral);color:var(--coral);padding:.4em .85em;border-radius:4px;transform:rotate(-4deg);font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s}
+  .stamp.t-stamp{border-color:var(--teal);color:var(--teal);transform:rotate(3deg)}
+  .stamp:hover{transform:rotate(0)}
+  .hero h1{font-size:clamp(2.5rem,7.5vw,5.1rem);text-transform:uppercase;letter-spacing:-.015em;color:var(--teal);text-shadow:.045em .045em 0 var(--coral),.09em .09em 0 rgba(13,92,99,.16);max-width:15ch}
+  .hero p.lede{margin-top:22px;font-size:clamp(1rem,1.6vw,1.18rem);max-width:56ch;font-weight:500}
+  .hero p.lede b{background:linear-gradient(transparent 62%,rgba(255,107,87,.35) 62%)}
+  /* ticker */
+  .ticker{background:var(--teal);color:var(--paper);border-top:3px dashed var(--paper);border-bottom:3px dashed var(--paper);overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase}
+  .ticker-track{display:inline-flex;animation:slide 26s linear infinite}
+  .ticker-track span{padding:0 1.6em}
+  .ticker-track span::after{content:"+";color:var(--coral);margin-left:1.6em}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* CTA band */
+  .cta-band{background:var(--ink);color:var(--paper);border-bottom:3px solid var(--coral)}
+  .cta-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .cta-band h2{font-size:clamp(1.2rem,2.6vw,1.7rem)}
+  .cta-band h2 em{font-style:normal;color:var(--coral)}
+  .cta-band p{font-size:.84rem;color:#bfd8d6;margin-top:4px}
+  .cta-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:var(--coral);color:#fff;border:2px solid var(--paper);font-family:inherit;font-weight:800;font-size:.95rem;letter-spacing:.03em;padding:13px 22px;cursor:pointer;box-shadow:4px 4px 0 var(--teal);transition:transform .2s,box-shadow .2s}
+  .cta-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--teal)}
+  /* tickets */
+  .tickets{padding:clamp(44px,7vw,80px) 0 clamp(20px,3vw,36px)}
+  .sec-kicker{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+  .sec-kicker h2{font-size:clamp(1.5rem,3.4vw,2.3rem);text-transform:uppercase;color:var(--teal)}
+  .sec-kicker .rule{flex:1;border-bottom:3px dotted var(--teal);opacity:.5;transform:translateY(-6px)}
+  .ticket-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:26px}
+  .ticket{background:#fff;border:2.5px solid var(--teal);box-shadow:7px 7px 0 var(--coral);transition:transform .25s,box-shadow .25s}
+  .ticket:nth-child(even){box-shadow:-7px 7px 0 var(--teal)}
+  .ticket:nth-child(odd){transform:rotate(-.7deg)}
+  .ticket:nth-child(even){transform:rotate(.6deg)}
+  .ticket:hover{transform:rotate(0) translateY(-4px);box-shadow:9px 11px 0 var(--coral)}
+  .t-w7{grid-column:span 7}.t-w5{grid-column:span 5}
+  .thead{background:var(--wash);padding:16px 20px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .thead h3{font-size:1.12rem;color:var(--teal);flex:1;min-width:0}
+  .stubid{font-size:.6rem;font-weight:800;letter-spacing:.22em;color:#fff;background:var(--teal);padding:3px 8px;transform:rotate(-2deg)}
+  .holes{position:relative;border-top:2.5px dashed rgba(13,92,99,.5);margin:0 20px}
+  .holes i{position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 3px rgba(9,63,68,.45)}
+  .holes i.l{left:-31px}.holes i.r{right:-31px}
+  .tbody{padding:14px 20px 18px;font-size:.94rem;color:#31504f}
+  .tbody b{color:var(--teal)}
+  .tbody .mini-note{display:inline-block;margin-top:12px;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);border:2px solid var(--coral);border-radius:3px;padding:3px 9px;transform:rotate(1.5deg)}
+  /* ledger */
+  .ledger{padding:clamp(30px,5vw,54px) 0}
+  .ledger-list{border-top:3px solid var(--teal)}
+  .row{display:grid;grid-template-columns:80px 1fr auto;gap:18px;align-items:baseline;padding:16px 6px;border-bottom:2px dotted rgba(13,92,99,.4);transition:background .2s,padding-left .2s}
+  .row:hover{background:#fff;padding-left:16px}
+  .row-num{font-family:'Archivo Black';color:var(--coral);font-size:1.05rem}
+  .row-name{font-weight:700;font-size:clamp(1rem,2vw,1.25rem)}
+  .row-name small{display:block;font-weight:500;font-size:.82rem;color:#4b6a67;margin-top:3px}
+  .row-tag{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);border:2px solid var(--teal);padding:3px 9px;border-radius:3px;white-space:nowrap}
+  .row:nth-child(2n) .row-tag{color:var(--coral);border-color:var(--coral)}
+  /* doctor */
+  .doctor{padding:clamp(40px,6vw,70px) 0;background:var(--wash);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+  .doctor .wrap{display:grid;grid-template-columns:minmax(200px,320px) 1fr;gap:clamp(24px,5vw,60px);align-items:center}
+  .stamp-big{justify-self:center;text-align:center;border:3px solid var(--teal);border-radius:8px;padding:26px 20px;transform:rotate(-2.5deg);background:var(--paper);box-shadow:6px 6px 0 var(--coral);transition:transform .3s}
+  .stamp-big:hover{transform:rotate(1.5deg)}
+  .stamp-big .initials{font-family:'Archivo Black';font-size:2.1rem;color:var(--teal)}
+  .stamp-big .role{font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);margin-top:6px}
+  .doctor h2{font-size:clamp(1.4rem,3vw,2rem);color:var(--teal);text-transform:uppercase}
+  .doctor p{margin-top:14px;max-width:60ch}
+  .doctor .kids{font-size:.86rem;border-left:4px solid var(--coral);padding-left:14px;color:#31504f}
+  /* locations */
+  .locs{padding:clamp(44px,7vw,76px) 0}
+  .plaque{display:grid;grid-template-columns:minmax(170px,230px) 1fr minmax(190px,260px);border:2.5px solid var(--ink);background:#fff;margin-top:18px;box-shadow:6px 6px 0 var(--teal)}
+  .plaque+.plaque{box-shadow:-6px 6px 0 var(--coral)}
+  .plaque-tab{background:var(--teal);color:var(--paper);padding:18px;font-family:'Archivo Black';font-size:1.05rem;display:flex;align-items:center;border-right:2.5px dashed var(--paper)}
+  .plaque+.plaque .plaque-tab{background:var(--ink)}
+  .plaque-addr{padding:18px 20px;font-size:.95rem;display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .plaque-hours{padding:18px;border-left:2.5px dashed rgba(19,42,44,.35);display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:.86rem}
+  .plaque-hours b{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--coral)}
+  .closed{color:#7d8f8c}
+  /* footer */
+  .site-foot{background:var(--ink);color:#e9ded0;border-top:5px solid var(--coral)}
+  .site-foot .wrap{padding-top:34px;padding-bottom:26px;display:flex;flex-direction:column;gap:10px}
+  .foot-brand{font-family:'Archivo Black';font-size:1.05rem;color:var(--paper)}
+  .foot-rule{border:none;border-top:2px dashed rgba(233,222,208,.4);margin:12px 0 6px}
+  .site-foot p{font-size:.88rem;line-height:1.7}
+  .site-foot a{color:var(--coral);font-weight:700;text-decoration:none;border-bottom:2px solid transparent}
+  .site-foot a:hover{border-color:var(--coral)}
+  .foot-meta{font-size:.72rem;color:#9db4b0;letter-spacing:.06em}
+  /* chat */
+  .launcher{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;z-index:60;cursor:pointer;background:var(--coral);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--teal);display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
+  .launcher:hover{transform:translate(-2px,-2px) rotate(-4deg);box-shadow:6px 6px 0 var(--teal)}
+  .launcher .flag{position:absolute;top:-16px;right:-8px;background:var(--teal);color:#fff;font-size:.58rem;font-weight:800;letter-spacing:.14em;padding:3px 8px;transform:rotate(7deg);border-radius:2px}
+  .pane{position:fixed;right:20px;bottom:calc(98px + env(safe-area-inset-bottom));width:min(384px,calc(100vw - 32px));height:min(560px,78vh);background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--coral);z-index:70;display:none;flex-direction:column;overflow:hidden}
+  .pane.open{display:flex;animation:rise .22s ease}
+  @keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  .phead{background:var(--teal);color:var(--paper);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px dashed var(--paper)}
+  .phead b{font-family:'Archivo Black';font-size:.92rem}
+  .phead .st{display:block;font-size:.68rem;color:#bcd9d6;margin-top:2px}
+  .pclose{background:none;border:2px solid var(--paper);color:var(--paper);width:30px;height:30px;border-radius:50%;font-size:.8rem;font-weight:800;cursor:pointer;transition:background .2s}
+  .pclose:hover{background:var(--coral);border-color:var(--coral)}
+  .cbody{flex:1;overflow-y:auto;padding:14px;background:repeating-linear-gradient(0deg,#fbf6ef 0 26px,#f6efe3 26px 27px)}
+  .msg{max-width:86%;padding:9px 13px;margin-bottom:9px;font-size:.86rem;line-height:1.5;white-space:pre-line}
+  .msg.bot{background:#fff;border:2px solid var(--teal);border-radius:3px 12px 12px 12px;box-shadow:2.5px 2.5px 0 rgba(255,107,87,.45)}
+  .msg.user{background:var(--teal);color:var(--paper);border-radius:12px 3px 12px 12px;margin-left:auto}
+  .dots{display:none;gap:5px;padding:2px 8px 10px}
+  .dots.on{display:inline-flex}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:blink 1s infinite}
+  .dots i:nth-child(2){animation-delay:.18s;background:var(--coral)}
+  .dots i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .chipbar{display:flex;flex-wrap:wrap;gap:7px;padding:0 12px 10px}
+  .chip{font-family:inherit;font-size:.74rem;font-weight:700;color:var(--teal);background:#fff;border:2px solid var(--teal);border-radius:999px;padding:6px 12px;cursor:pointer;transition:all .18s}
+  .chip:hover{background:var(--teal);color:var(--paper);transform:translateY(-1px)}
+  .chip.hot{background:var(--coral);border-color:var(--coral);color:#fff}
+  .chip.hot:hover{background:var(--teal);border-color:var(--teal)}
+  .cform{display:flex;gap:8px;padding:10px;border-top:3px dashed rgba(13,92,99,.5);background:#fff}
+  .cform input{flex:1;min-width:0;font-family:inherit;font-size:.86rem;padding:9px 13px;border:2px solid var(--teal);border-radius:999px;background:var(--paper);color:var(--ink)}
+  .cform input:focus{outline:none;border-color:var(--coral);box-shadow:2px 2px 0 var(--coral)}
+  .cform button{background:var(--coral);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 18px;font-family:inherit;font-weight:800;font-size:.84rem;cursor:pointer;box-shadow:2px 2px 0 var(--teal);transition:transform .15s}
+  .cform button:hover{transform:translate(-1px,-1px)}
+  /* responsive */
+  @media (max-width:820px){
+    .t-w7,.t-w5{grid-column:span 12}
+    .doctor .wrap{grid-template-columns:1fr}
+    .stamp-big{justify-self:start}
+    .plaque{grid-template-columns:1fr}
+    .plaque-tab{border-right:none;border-bottom:2.5px dashed var(--paper)}
+    .plaque-hours{border-left:none;border-top:2.5px dashed rgba(19,42,44,.35)}
+  }
+  @media (max-width:520px){
+    .site-head .wrap{justify-content:center;text-align:center}
+    .row{grid-template-columns:52px 1fr}
+    .row-tag{display:none}
+    .pane{right:10px;bottom:calc(92px + env(safe-area-inset-bottom))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">PH</span><span class="brand-word"><b>PERIO HEALTH</b><span>SPECIALISTS</span></span></a>
+    <nav class="head-nav" aria-label="Page sections">
+      <a class="head-link" href="#treatments">Treatments</a>
+      <a class="head-link" href="#locations">Locations</a>
+      <a class="tel-pill" href="tel:+61384887555">(03) 8488 7555</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="stamp-row">
+        <span class="stamp">Specialist Periodontist</span><span class="stamp t-stamp">Mon-Fri 9:00am - 5:00pm</span>
+      </div>
+      <h1>Gum health, taken seriously.</h1>
+      <p class="lede">Dr Ruchi Agarwal treats gums and dental implants only - that is the whole job. Two clinics: <b>77 Stud Rd, Dandenong</b> and <b>8 Overton Rd, Frankston</b>. No referral required to book a periodontal evaluation.</p>
+    </div>
+  </section>
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickTrack">
+      <span>Gum disease therapy</span><span>Dental implants</span><span>Bone grafting</span><span>Sinus lifts</span>
+      <span>Soft-tissue grafting</span><span>Crown lengthening</span><span>Loose-tooth rescue</span>
+    </div>
+  </div>
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Questions first? <em>Try the assistant.</em></h2>
+        <p>A working demo trained on this clinic's own service list, hours and locations.</p></div>
+      <button class="cta-btn" onclick="openChat()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>Open the chat
+      </button>
+    </div>
+  </section>
+  <!-- TICKETS -->
+  <section class="tickets" id="essentials">
+    <div class="wrap">
+      <div class="sec-kicker"><h2>The essentials</h2><span class="rule"></span></div>
+      <div class="ticket-grid">
+        <article class="ticket t-w7">
+          <div class="thead"><span class="stubid">STUB 01</span><h3>No referral needed</h3><span class="stamp" style="font-size:.6rem;padding:.3em .7em">Direct entry</span></div>
+          <div class="holes"><i class="l"></i><i class="r"></i></div>
+          <div class="tbody">
+            <p>You can book a periodontal evaluation directly - no GP sign-off required. If your dentist or GP would rather write to <b>Dr Ruchi Agarwal</b>, a referral works too, but the door is open either way.</p>
+            <span class="mini-note">Ring (03) 8488 7555 to start</span>
+          </div>
+        </article>
+        <article class="ticket t-w5">
+          <div class="thead"><span class="stubid">STUB 02</span><h3>All major insurers</h3></div>
+          <div class="holes"><i class="l"></i><i class="r"></i></div>
+          <div class="tbody">
+            <p>We work with all major insurance companies. Reception prepares an <b>itemised treatment plan</b> before anything starts, so the quote lands before the chair does. HiCAPS is available on-site.</p>
+          </div>
+        </article>
+        <article class="ticket t-w5">
+          <div class="thead"><span class="stubid">STUB 03</span><h3>Adults only</h3></div>
+          <div class="holes"><i class="l"></i><i class="r"></i></div>
+          <div class="tbody">
+            <p>This is a specialist adult practice. Children's routine check-ups belong with a family dentist - though we are glad to advise if a child has <b>persistent gum swelling</b>.</p>
+          </div>
+        </article>
+        <article class="ticket t-w7">
+          <div class="thead"><span class="stubid">STUB 04</span><h3>Loose tooth? Move fast</h3><span class="stamp t-stamp" style="font-size:.6rem;padding:.3em .7em">Urgent lane</span></div>
+          <div class="holes"><i class="l"></i><i class="r"></i></div>
+          <div class="tbody">
+            <p>An adult tooth that feels loose or is shifting can mean gum disease is reaching the bone. Call <b>(03) 8488 7555</b> and mention it is urgent - teeth caught early can often be stabilised. Inside hours the phone rings at reception; after hours, leave a message and the next opening gets it.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- LEDGER -->
+  <section class="ledger" id="treatments">
+    <div class="wrap">
+      <div class="sec-kicker"><h2>What gets treated here</h2><span class="rule"></span></div>
+      <div class="ledger-list">
+        <div class="row"><span class="row-num">01</span><span class="row-name">Gingivitis and periodontitis<small>Bleeding, swollen gums, persistent bad breath - caught early, very treatable.</small></span><span class="row-tag">Core work</span></div>
+        <div class="row"><span class="row-num">02</span><span class="row-name">Dental implants<small>Titanium root plus a natural-looking crown; healthy gums and bone come first.</small></span><span class="row-tag">Rebuilding</span></div>
+        <div class="row"><span class="row-num">03</span><span class="row-name">Bone grafting and sinus lifts<small>Routine surgery that rebuilds jaw bone so an implant has solid support.</small></span><span class="row-tag">Implant prep</span></div>
+        <div class="row"><span class="row-num">04</span><span class="row-name">Soft-tissue grafting<small>Covers exposed roots from recession, calms sensitivity, stops the retreat.</small></span><span class="row-tag">Gum repair</span></div>
+        <div class="row"><span class="row-num">05</span><span class="row-name">Crown lengthening<small>Reshapes gum and bone so a tooth can be restored - or to balance a "gummy" smile.</small></span><span class="row-tag">Clinical + cosmetic</span></div>
+      </div>
+    </div>
+  </section>
+  <!-- DOCTOR -->
+  <section class="doctor">
+    <div class="wrap">
+      <div class="stamp-big"><div class="initials">RA</div><div class="role">Specialist<br>Periodontist</div></div>
+      <div>
+        <h2>Led by Dr Ruchi Agarwal</h2>
+        <p>A periodontist whose entire week is gums: diagnosis, regeneration and dental implants. Evidence-based, patient-first - she explains what the imaging shows, quotes the plan itemised, and only then schedules anything.</p>
+        <p class="kids">GP and dentist referrals are welcome and never required. Every treatment decision is documented before the appointment, not after it.</p>
+      </div>
+    </div>
+  </section>
+  <!-- LOCATIONS -->
+  <section class="locs" id="locations">
+    <div class="wrap">
+      <div class="sec-kicker"><h2>Two registers, one reception</h2><span class="rule"></span></div>
+      <div class="plaque">
+        <div class="plaque-tab">DANDENONG</div><div class="plaque-addr"><strong>77 Stud Rd</strong><span>Nearby parking at the suite; reception points you to the closest entrance.</span></div><div class="plaque-hours"><b>Hours</b><span>Mon-Fri, 9:00am - 5:00pm</span><span class="closed">Saturday and Sunday: closed</span></div>
+      </div>
+      <div class="plaque">
+        <div class="plaque-tab">FRANKSTON</div><div class="plaque-addr"><strong>8 Overton Rd</strong><span>Same team, same phone line, same itemised-plan process.</span></div><div class="plaque-hours"><b>Hours</b><span>Mon-Fri, 9:00am - 5:00pm</span><span class="closed">Saturday and Sunday: closed</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-brand">PERIO HEALTH SPECIALISTS</div>
+    <hr class="foot-rule">
+    <p>Demo by Brayden, INAI Group</p><p>Concept demo for Perio Health Specialists, not their official website.</p>
+    <p>Reception <a href="tel:+61384887555">(03) 8488 7555</a></p>
+    <p class="foot-meta">CHAT RUNS LOCALLY IN YOUR BROWSER - NOTHING IS SENT OR STORED</p>
+  </div>
+</footer>
+<!-- CHAT LAUNCHER -->
+<button class="launcher" id="launcher" onclick="openChat()" aria-label="Open the Perio Health assistant">
+  <span class="flag">TRY IT</span>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#132a2c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><circle cx="9.5" cy="12" r=".9" fill="#132a2c" stroke="none"/><circle cx="13" cy="12" r=".9" fill="#132a2c" stroke="none"/><circle cx="16.5" cy="12" r=".9" fill="#132a2c" stroke="none"/></svg>
+</button>
+<!-- CHAT PANE -->
+<div class="pane" id="pane" role="dialog" aria-label="Perio Health assistant">
+  <div class="phead">
+    <div><b>PERIO HEALTH ASSISTANT</b><span class="st">Local demo - answers from the clinic's own service list</span></div><button class="pclose" onclick="closeChat()" aria-label="Close chat">X</button>
+  </div>
+  <div class="cbody" id="log"></div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="chipbar" id="chipbar"></div>
+  <form class="cform" id="cform" onsubmit="event.preventDefault();send();">
+    <input id="inp" autocomplete="off" placeholder="Ask about implants, hours, costs..." aria-label="Type a question"><button type="submit">SEND</button>
+  </form>
+</div>
+<script>
+/* knowledge base mirrors perio_kb_ground_truth.txt */
+var KB=[
+ {k:["referral","refer"],r:"No referral is required - you can book a periodontal evaluation directly. If your GP or dentist prefers, they can also send a referral to Dr Ruchi Agarwal."},
+ {k:["hour","open","saturday","sunday","weekend","today"],r:"Consulting hours are Monday to Friday, 9:00am to 5:00pm. Both clinics are closed Saturday and Sunday."},
+ {k:["where","location","address","parking","dandenong","frankston"],r:"Two convenient locations:\n- Dandenong: 77 Stud Rd\n- Frankston: 8 Overton Rd\nBoth suites have nearby parking, and reception can point you to the closest entrance."},
+ {k:["cost","price","fee","expensive","cover","insurance","fund","hicaps","payment"],r:"We work with all major insurance companies. Exact costs depend on your treatment plan - reception prepares an itemised quote before anything starts. Call (03) 8488 7555 for a cost estimate for your specific case."},
+ {k:["bleed","gum disease","swollen","gingivitis","periodontitis","bad breath"],r:"Bleeding or swollen gums and persistent bad breath are classic early signs of gum disease. The good news: it is very treatable when caught early. Dr Agarwal would start with a gentle periodontal evaluation - can I line one up? Tap Book below."},
+ {k:["implant","implants"],r:"Dental implants replace missing teeth with a titanium root plus a natural-looking crown. Healthy gums and bone are the foundation - Dr Agarwal is a specialist in exactly this, including bone grafting and sinus lifts when more support is needed."},
+ {k:["bone graft","sinus"],r:"Bone grafting and sinus lift surgery rebuild jaw bone so an implant has solid support. Both are routine procedures here, planned with imaging first so you know each step and the healing time."},
+ {k:["recession","recede","soft tissue","long tooth"],r:"Receding gums can be corrected with soft-tissue grafting - covering exposed roots, reducing sensitivity and stopping further recession. Early treatment protects the tooth."},
+ {k:["crown lengthening","gummy"],r:"Crown lengthening reshapes gum (and sometimes bone) so a tooth can be restored properly, or simply to balance a 'gummy' smile. It is one of our standard procedures."},
+ {k:["loose","wobbly","shifting"],r:"A loose adult tooth is always worth an urgent look - it can signal advanced gum disease affecting the bone. Please call (03) 8488 7555 and mention it is urgent; looser teeth can often be stabilised if treated quickly."},
+ {k:["who","doctor","agarwal","periodontist","about"],r:"The clinic is led by Dr Ruchi Agarwal, a specialist periodontist focusing exclusively on gum health, gum regeneration and dental implants, practising patient-first, evidence-based care."},
+ {k:["children","kid","child"],r:"Perio Health Specialists focuses on adult periodontal (gum) care and implants. For a child's general dental check-up, a family dentist is the best first stop - though we are happy to advise if a child has persistent gum swelling."},
+ {k:["cancel","reschedule","change appointment"],r:"No stress - call reception on (03) 8488 7555 during clinic hours (Mon-Fri 9-5) and we will move your appointment. A courtesy reminder goes out beforehand in the live version of this assistant."},
+ {k:["book","appointment","schedule","consultation","see someone"],r:"BOOKFLOW"},
+ {k:["graft"],r:"Grafting comes in two kinds here: bone grafting (and sinus lifts) to give implants solid support, and soft-tissue grafting to cover receded roots. Which direction were you thinking? Or tap Book below for an evaluation."},
+ {k:["thanks","thank","great","awesome"],r:"Happy to help! Anything else about gum health or implants, just ask - or ring the clinic on (03) 8488 7555."},
+ {k:["human","real person","reception","phone","call"],r:"Reception is on (03) 8488 7555, Monday to Friday 9:00am-5:00pm. Outside those hours this assistant still keeps your enquiry safe in the live version."}
+];
+var FALLBACK="I want to get that exactly right for you. Fastest way is reception on (03) 8488 7555 (Mon-Fri 9-5). Meanwhile I can help with gum disease signs, implants, locations, costs or booking - or tap a suggestion below.";
+var phase=0, bk={name:"",phone:"",loc:""};
+function el(id){return document.getElementById(id);}
+function openChat(){
+  var p=el('pane');
+  p.classList.add('open');el('launcher').setAttribute('aria-expanded','true');
+  if(!el('log').children.length){
+    botSay("Hello from Perio Health Specialists. I can answer questions about gum treatment, dental implants, locations, hours and costs - or pencil you into the booking sheet. Where do we start?");
+    renderChips(["Do I need a referral?","Where are you located?","Signs of gum disease","About dental implants","Book an appointment"]);
+  }
+  if(window.innerWidth>520) el('inp').focus();
+}
+function closeChat(){el('pane').classList.remove('open');el('launcher').setAttribute('aria-expanded','false');}
+function botSay(m){var d=document.createElement('div');d.className='msg bot';d.textContent=m;el('log').appendChild(d);el('log').scrollTop=1e9;}
+function usrSay(m){var d=document.createElement('div');d.className='msg user';d.textContent=m;el('log').appendChild(d);el('log').scrollTop=1e9;}
+function typingThen(m,next){
+  el('dots').classList.add('on');setTimeout(function(){el('dots').classList.remove('on');botSay(m);if(next)next();},520+Math.random()*380);
+}
+function renderChips(list,hotIdx){
+  var bar=el('chipbar');bar.innerHTML='';
+  (list||[]).forEach(function(c,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='chip'+(i===hotIdx?' hot':'');b.textContent=c;
+    b.onclick=function(){handleChip(c);};
+    bar.appendChild(b);
+  });
+}
+function handleChip(c){
+  if(/^start over$/i.test(c)){usrSay(c);restartFlow();return;}
+  if(/^talk to a human$/i.test(c)){usrSay(c);typingThen("Of course - reception is on (03) 8488 7555, Monday to Friday 9:00am-5:00pm. They will happily talk through a plan before you commit.");return;}
+  if(/^anything else about implants$/i.test(c)){usrSay(c);typingThen("Quick version: a titanium root takes the place of the missing root, a crown goes on top, and grafting builds support first if bone is thin. Healing is staged, and every step is imaged and quoted up front.");return;}
+  if(/^call my mobile$/i.test(c)&&phase===2){usrSay(c);el('inp').value="Yes - it is a mobile.";send();return;}
+  el('inp').value=c;send();
+}
+function send(){
+  var inp=el('inp'),q=inp.value.trim();
+  if(!q)return;
+  usrSay(q);inp.value='';route(q);
+}
+function route(q){
+  var ql=q.toLowerCase().replace(/[^a-z0-9\s']/g,' ').replace(/\s+/g,' ').trim();
+  if(phase===1){bk.name=q.charAt(0).toUpperCase()+q.slice(1);phase=2;typingThen("Thanks, "+bk.name+". Best number for reception to confirm on?",function(){renderChips(["Call my mobile"]);});return;}
+  if(phase===2){
+    var digits=q.replace(/\D/g,'');
+    if(digits.length<8){typingThen("That number looks short - mind sending the full digits?");return;}
+    bk.phone=q;phase=3;
+    typingThen("Got it. Last thing - Dandenong (77 Stud Rd) or Frankston (8 Overton Rd)?",function(){renderChips(["Dandenong","Frankston"],0);});
+    return;
+  }
+  if(phase===3){
+    var loc=/danden/i.test(ql)?"Dandenong":(/frank/i.test(ql)?"Frankston":null);
+    if(!loc){typingThen("Just pick one so I hold the right diary:",function(){renderChips(["Dandenong","Frankston"],0);});return;}
+    bk.loc=loc;finishBooking();return;
+  }
+  var bookKeys=["book","appointment","schedule","consultation","see someone"];
+  for(var b=0;b<bookKeys.length;b++){if(ql.indexOf(bookKeys[b])>=0){triggerBook();return;}}
+  var hit=null,best=0;
+  for(var i=0;i<KB.length;i++){
+    var sc=0;
+    for(var j=0;j<KB[i].k.length;j++){if(ql.indexOf(KB[i].k[j])>=0){sc+=1+(KB[i].k[j].indexOf(' ')>=0?1.5:0);}}
+    if(sc>best){best=sc;hit=KB[i].r;}
+  }
+  if(hit==="BOOKFLOW"){triggerBook();return;}
+  if(hit){typingThen(hit,function(){renderChips(["Book an appointment","Costs and insurance","Do I need a referral?","Talk to a human"]);});}
+  else{typingThen(FALLBACK,function(){renderChips(["Book an appointment","Where are you located?","Costs and insurance"]);});}
+}
+function triggerBook(){
+  if(phase!==0)return;phase=1;
+  typingThen("Let's pencil it in (demo only - nothing leaves this page). What name should the appointment be under?",function(){renderChips(["Start over"]);});
+}
+function finishBooking(){
+  phase=0;
+  typingThen("Here is what I have:\nName: "+bk.name+"\nPhone: "+bk.phone+"\nClinic: "+bk.loc+" (Dr Ruchi Agarwal)\nThis is the local demo sheet - in the live version reception receives it and sends a confirmation text. Prefer certainty right now? Ring (03) 8488 7555.",
+    function(){renderChips(["Anything else about implants","Talk to a human"]);});
+  bk={name:"",phone:"",loc:""};
+}
+function restartFlow(){
+  phase=0;bk={name:"",phone:"",loc:""};
+  typingThen("Cleared the pencil mark. Want to try again, or ask something else?",function(){renderChips(["Book an appointment","Where are you located?"]);});
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeChat();});
+/* duplicate ticker content so the loop seam never shows */
+(function(){var t=el('tickTrack');t.innerHTML+=t.innerHTML;})();
+</script>
+</body>
+</html>
