@@ -116,22 +116,25 @@ var MENU=[
   {n:"Prawn and Pork Salad",p:23,d:"Goi tom thit - prawns, sliced pork, crunchy veg."}
  ]}
 ];
+var FLAT=[];
+MENU.forEach(function(sec){sec.items.forEach(function(it){FLAT.push({n:it.n,p:it.p});});});
 var cart={};var delivery=false;
 function money(v){return "$"+v.toFixed(2);}
 function render(){
-  var h="";
+  var h="",fi=0;
   MENU.forEach(function(sec){
     h+='<div class="sectionh">'+sec.cat+'</div>';
-    sec.items.forEach(function(it,idx){
+    sec.items.forEach(function(it){
+      var i=fi++;
       h+='<div class="item"><div><div class="nm">'+it.n+' <span class="price">'+money(it.p)+'</span></div>'+
          '<div class="ds">'+it.d+'</div></div>'+
-         '<div class="qty"><button onclick="dec('+idx+')">-</button><span>'+ (cart[idx]?cart[idx].qty:0) +'</span><button onclick="inc('+idx+')">+</button></div></div>';
+         '<div class="qty"><button onclick="dec('+i+')">-</button><span>'+(cart[i]?cart[i].qty:0)+'</span><button onclick="inc('+i+')">+</button></div></div>';
     });
   });
   document.getElementById('menuArea').innerHTML=h;
   refresh();
 }
-function inc(i){cart[i]=(cart[i]||{q:0});cart[i].qty++;refresh();render();}
+function inc(i){cart[i]=cart[i]||{n:FLAT[i].n,p:FLAT[i].p,qty:0};cart[i].qty++;refresh();render();}
 function dec(i){if(cart[i]){cart[i].qty--;if(cart[i].qty<=0)delete cart[i];}refresh();render();}
 function count(){var c=0,s=0;for(var k in cart){c+=cart[k].qty;s+=cart[k].qty*cart[k].p;}return[c,s];}
 function refresh(){var cs=count();document.getElementById('cnt').textContent=cs[0];document.getElementById('sum').textContent=money(cs[1]);}
