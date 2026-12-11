@@ -113,8 +113,11 @@ function send(){
   var q=el('inp').value.trim();if(!q)return;usr(q);el('inp').value='';
   if(phase===1){bk.loc=q;phase=2;typing(true);setTimeout(function(){bot("Noted - "+bk.loc+". And which suits you better, a morning or afternoon appointment?");chips([]);},700);return;}
   if(phase===2){bk.pref=q;phase=0;typing(true);setTimeout(function(){finishBooking();},700);return;}
-  var ql=q.toLowerCase(),hit=null;
-  for(var i=0;i<KB.length;i++){if(KB[i].k.some(function(w){return ql.indexOf(w)>=0;})){hit=KB[i].r;break;}}
+  var ql=q.toLowerCase(),hit=null,best=0;
+  for(var i=0;i<KB.length;i++){
+    var sc=KB[i].k.reduce(function(n,w){return n+(ql.indexOf(w)>=0?1:0);},0);
+    if(sc>best){best=sc;hit=KB[i].r;}
+  }
   typing(true);
   setTimeout(function(){
     if(hit==="BOOKFLOW"){phase=1;chips(["Dandenong","Frankston"]);bot("Wonderful - let's find you a spot.");bot2("Which clinic is easier for you?");}
